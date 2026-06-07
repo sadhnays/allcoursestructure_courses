@@ -5,8 +5,8 @@ from bs4 import BeautifulSoup
 
 # Paths relative to the script's directory
 current_dir = os.path.dirname(os.path.abspath(__file__))
-# Check if parent is Courses_new.xlsx or wordpres backup
-parent_dir = os.path.dirname(current_dir)
+# Resolve two levels up to reach "wordpres backup" directory
+parent_dir = os.path.dirname(os.path.dirname(current_dir))
 dir_path = os.path.join(parent_dir, "Copy of Courses_fresh_new.xlsx")
 output_sql_path = os.path.join(current_dir, "allcoursestructure-import-pqme.sql")
 
@@ -26,14 +26,17 @@ def make_slug(name, prefix):
     cleaned = re.sub(r'[\s-]+', '-', cleaned).strip('-')
     return f"{prefix}-{cleaned}"[:150]
 
-# Mapping sheets to their shortcodes and program details
+# Mapping sheets to their shortcodes and program details (ordered for desired database term ID insertion sequence)
 sheets_info = [
+    # Instructor Led - Online pathways
     {"file": "AI & Data Science Pathway .html", "prog_name": "AI & Data Science Pathway", "slug": "acs-ai-ds-pathway", "idx": 0},
-    {"file": "AI Hybrid Series.html", "prog_name": "AI Hybrid Series", "slug": "acs-ai-hybrid-series", "idx": 1},
     {"file": "AI Bootcamp Series.html", "prog_name": "AI Bootcamp Series", "slug": "acs-ai-bootcamp-series", "idx": 2},
-    {"file": "AI Skill Pathway.html", "prog_name": "AI Skill Pathway", "slug": "acs-ai-skill-pathway", "idx": 3},
     {"file": "AI Professional Cert.html", "prog_name": "AI Professional Cert", "slug": "acs-ai-prof-cert", "idx": 4},
-    {"file": "Foundation Courses.html", "prog_name": "Foundation Courses", "slug": "acs-foundation-courses", "idx": 5}
+    
+    # Self-Pace Online pathways (ordered: Foundation Courses first, then AI Skill Pathway, then AI Hybrid Series)
+    {"file": "Foundation Courses.html", "prog_name": "Foundation Courses", "slug": "acs-foundation-courses", "idx": 5},
+    {"file": "AI Skill Pathway.html", "prog_name": "AI Skill Pathway", "slug": "acs-ai-skill-pathway", "idx": 3},
+    {"file": "AI Hybrid Series.html", "prog_name": "AI Hybrid Series", "slug": "acs-ai-hybrid-series", "idx": 1}
 ]
 
 sql = []
